@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+venv/
+myenv/
+.DS_Store
+
+# download_model.sh 로 받는 YOLO 모델
+yolov4-tiny.weights
+yolov4-tiny.cfg
+coco.names
+
+# 실행할 때 sox 로 만들어지는 알림음
+sounds/

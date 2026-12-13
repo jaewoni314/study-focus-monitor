@@ -1,0 +1,7 @@
+Flask
+numpy
+opencv-python<5
+paho-mqtt<2
+RPi.GPIO
+adafruit-blinka
+adafruit-circuitpython-htu21d

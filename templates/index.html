@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>공부 집중 모니터링</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+    <link rel="stylesheet" href="/static/css/style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.9.1/chart.min.js"></script>
+</head>
+<body data-status="absent">
+    <header>
+        <h1>공부 집중 모니터링</h1>
+        <div class="state"><strong data-text="status">대기 중</strong><p data-text="status-sub"></p></div>
+        <dl class="totals">
+                <div><dt>집중 시간</dt><dd data-text="focus-time">00:00</dd></div>
+                <div><dt>자리 비움</dt><dd data-text="absent-time">00:00</dd></div>
+                <div><dt>스마트폰 경고</dt><dd><span data-text="distraction-count">0</span>회</dd></div>
+            </dl>
+    </header>
+    <main>
+        <section class="camera"><img id="video" src="/video_feed" alt="실시간 카메라 영상">
+            <ul class="objects"><li data-object="person">사람</li><li data-object="book">책</li><li data-object="laptop">노트북</li><li data-object="cell_phone">스마트폰</li></ul>
+        </section>
+        <section class="readings">
+            <div class="reading" data-item="distance">
+                <span class="name">거리</span>
+                <span class="num"><b data-text="distance">--</b> cm</span>
+                <div class="gauge" data-gauge="distance"></div>
+                <span class="range">적정 30~50cm</span><span class="advice" data-text="distance-advice"></span>
+            </div>
+            <div class="reading" data-item="temperature">
+                <span class="name">온도</span>
+                <span class="num"><b data-text="temperature">--</b> °C</span>
+                <div class="gauge" data-gauge="temperature"></div>
+                <span class="range">적정 20~23°C</span><span class="advice" data-text="temperature-advice"></span>
+            </div>
+            <div class="reading" data-item="humidity">
+                <span class="name">습도</span>
+                <span class="num"><b data-text="humidity">--</b> %</span>
+                <div class="gauge" data-gauge="humidity"></div>
+                <span class="range">적정 40~60%</span><span class="advice" data-text="humidity-advice"></span>
+            </div>
+        </section>
+        <section class="charts">
+            <figure><figcaption>온도 °C</figcaption><div class="plot"><canvas data-chart="temperature"></canvas></div></figure>
+            <figure><figcaption>습도 %</figcaption><div class="plot"><canvas data-chart="humidity"></canvas></div></figure>
+        </section>
+    </main>
+    <script src="/static/js/app.js"></script>
+</body>
+</html>

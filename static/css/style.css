@@ -1,0 +1,35 @@
+:root{--font:Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;--bg:#f1f3f4;--ink:#1a1d21;--muted:#626a73;--line:#d9dde0;--good:#8fb8a4;--zone:#dbe8e1;--warn:#b5341d}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:var(--font);color:var(--ink);background:var(--bg);font-size:15px;line-height:1.5;font-variant-numeric:tabular-nums;word-break:keep-all}
+h1{font-size:15px;font-weight:600}
+ul{list-style:none}
+#video{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:var(--line)}
+.objects{display:flex;flex-wrap:wrap;gap:6px 20px;color:var(--muted)}
+.objects li.on{color:var(--ink);font-weight:600}
+.objects li::before{content:"";display:inline-block;width:8px;height:8px;margin-right:7px;border:1px solid currentColor;border-radius:50%}
+.objects li.on::before{background:currentColor}
+.reading{display:grid;grid-template-columns:1fr auto;align-items:baseline;gap:4px 12px}
+.name{font-weight:600}
+.num b{font-size:24px;font-weight:600}
+.range,.advice{font-size:13px;color:var(--muted)}
+.advice{text-align:right}
+.off .advice{color:var(--warn);font-weight:600}
+.gauge{grid-column:1/-1;position:relative;height:8px;background:var(--line)}
+.zone{position:absolute;top:0;bottom:0;background:var(--good)}
+.mark{position:absolute;top:-4px;bottom:-4px;width:3px;margin-left:-1px;background:var(--ink);transition:left .3s}
+figcaption{font-weight:600;margin-bottom:8px}
+.plot{position:relative;height:150px}
+.offline .state p{font-size:0}
+.offline .state p::after{content:"라즈베리파이와 연결이 끊겼어요";font-size:16px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+[data-status=focused]{--state:#17694a;--on:#fff}[data-status=rest]{--state:#e8b53a;--on:#241b03}[data-status=distracted]{--state:#c2371f;--on:#fff}[data-status=absent]{--state:#4d565f;--on:#fff}
+header{background:var(--state);color:var(--on);padding:24px max(32px,calc((100% - 1240px)/2)) 32px;display:grid;grid-template-columns:1fr auto;align-items:end;gap:40px 32px;transition:background .25s}
+h1{grid-column:1/-1}
+.state strong{display:block;font-size:clamp(56px,9vw,120px);line-height:1;font-weight:800;letter-spacing:-.04em}
+.state p{font-size:20px;margin-top:12px}
+.totals{display:flex;gap:36px}.totals dt{font-size:14px}.totals dd{font-size:32px;font-weight:600;line-height:1.2}
+main{max-width:1304px;margin:0 auto;padding:32px;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,3fr) minmax(0,3fr);gap:40px}
+.objects{margin-top:14px}
+.readings{display:flex;flex-direction:column;justify-content:space-between;gap:24px}
+.charts{display:flex;flex-direction:column;gap:24px}.plot{height:130px}
+@media(max-width:960px){main{grid-template-columns:minmax(0,1fr);padding:24px 20px}header{grid-template-columns:1fr;padding:20px}.totals{justify-content:space-between;gap:12px}.totals dd{font-size:24px}}
